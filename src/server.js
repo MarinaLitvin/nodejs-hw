@@ -3,7 +3,7 @@ import cors from 'cors';
 import 'dotenv/config';
 import { connectMongoDB } from './db/connectMongoDB.js';
 import { logger } from './middleware/logger.js';
-import { notFoundHandler } from './middleware/notFoundHandler.js';
+import { noteFoundHandler } from './middleware/notFoundHandler.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notesRoutes } from './routes/notesRoutes.js';
 
@@ -26,7 +26,7 @@ app.use(cors()); // 3. Дозвіл для запитів з інших доме
 app.use(notesRoutes);
 
 // 404 і обробник помилок — наприкінці ланцюжка
-app.use(notFoundHandler);
+app.use(noteFoundHandler);
 app.use(errorHandler);
 
 // GET /notes маршрут
