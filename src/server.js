@@ -29,17 +29,6 @@ app.use(notesRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-// GET /notes маршрут
-app.get('/notes', (req, res) => {
-  res.status(200).json({ message: 'Retrieved all notes' });
-});
-
-// GET /notes/:noteId маршрут
-app.get('/notes/:noteId', (req, res) => {
-  const { noteId } = req.params;
-  res.status(200).json({ message: `Retrieved note with ID: ${noteId}` });
-});
-
 // підключення до MongoDB
 await connectMongoDB();
 
